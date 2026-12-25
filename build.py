@@ -103,7 +103,7 @@ def page(path, title, desc, body, faq=None, crumb=None, service=None, index=True
 {body}
 </main>
 <footer><div class="wrap foot">
-  <div><strong>Zain Abbas Tahir</strong><p>Technical Manager and Solution Architect in Kuala Lumpur, Malaysia.</p></div>
+  <div><strong>Zain Abbas Tahir</strong><p>Technical Manager and Solution Architect in Kuala Lumpur, Malaysia.</p><p>I use Google Analytics to count visits. It is not used for ads.</p></div>
   <nav aria-label="Services">
     <a href="/ai-consultant-malaysia/">AI and RAG consultant, Malaysia</a>
     <a href="/ai-governance-cost-control/">AI governance and cost control</a>

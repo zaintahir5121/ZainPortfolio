@@ -1,4 +1,9 @@
 /* VISITOR TRACKING
+   Google Analytics counts visits on the live site only. It keeps no advertising data,
+   and sets no cookies for visitors in Europe, because the site has no consent banner. */
+const GA_ID = 'G-86FZKEXGET';
+
+/* Optional second counter:
    Create a free account at goatcounter.com, then put your code between the quotes.
    Example: if your dashboard is zain.goatcounter.com, write 'zain'. */
 const GOATCOUNTER_CODE = '';
@@ -12,7 +17,24 @@ const GOATCOUNTER_CODE = '';
     s.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
     document.head.append(s);
   }
+  if (GA_ID && live) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    const ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+    gtag('consent', 'default', { ...ads, analytics_storage: 'granted' });
+    gtag('consent', 'default', { ...ads, analytics_storage: 'denied', region: 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ') });
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const g = document.createElement('script');
+    g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.append(g);
+  }
   const track = name => {
+    if (window.gtag) {
+      gtag('event', name.replace(/[^a-z0-9]+/gi, '_').slice(0, 40));
+      if (/^message-(sent|whatsapp)/.test(name)) gtag('event', 'generate_lead', { method: name.startsWith('message-sent') ? 'form' : 'whatsapp' });
+    }
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
     (window.trackedEvents = window.trackedEvents || []).push(name);
   };

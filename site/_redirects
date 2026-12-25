@@ -1,0 +1,19 @@
+# Pages from the older versions of this site that Google still knows
+/about-me/*              /#about                                301
+/contact-me/*            /#contact                              301
+/videos/*                /#watch                                301
+/pictures/*              /#teams                                301
+/portfolio/*             /projects/                             301
+/wp-content/uploads/2025/02/ZainAbbasTahirCv_Tehnical_Lead-6.pdf  /assets/Zain_Abbas_Tahir_CV.pdf  301
+/projects/face-recognition  /projects/  301
+/projects/face-recognition.html  /projects/  301
+/projects/ecommerce-platform  /projects/  301
+/projects/ecommerce-platform.html  /projects/  301
+/projects/url-shortener  /projects/  301
+/projects/url-shortener.html  /projects/  301
+/projects/predictive-analytics  /projects/  301
+/projects/predictive-analytics.html  /projects/  301
+/projects/pos-system  /projects/  301
+/projects/pos-system.html  /projects/  301
+/projects/youtube-to-mp3  /projects/  301
+/projects/youtube-to-mp3.html  /projects/  301

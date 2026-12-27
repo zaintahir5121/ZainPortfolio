@@ -88,6 +88,7 @@ def page(path, title, desc, body, faq=None, crumb=None, service=None, index=True
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Semi+Condensed:wght@700;800&display=swap">
+<script>{extra.EARLY}</script>
 <style>{CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -103,7 +104,7 @@ def page(path, title, desc, body, faq=None, crumb=None, service=None, index=True
 {body}
 </main>
 <footer><div class="wrap foot">
-  <div><strong>Zain Abbas Tahir</strong><p>Technical Manager and Solution Architect in Kuala Lumpur, Malaysia.</p><p>I use Google Analytics to count visits. It is not used for ads.</p></div>
+  <div><strong>Zain Abbas Tahir</strong><p>Technical Manager and Solution Architect in Kuala Lumpur, Malaysia.</p><p><a class="inline" href="/privacy/">What this site records about a visit</a></p></div>
   <nav aria-label="Services">
     <a href="/ai-consultant-malaysia/">AI and RAG consultant, Malaysia</a>
     <a href="/ai-governance-cost-control/">AI governance and cost control</a>
@@ -183,10 +184,14 @@ home = f"""
   <canvas aria-hidden="true"></canvas>
   {extra.scenes_html()}
   <div class="wrap">
-    <h1><span>Zain</span> <span>Abbas</span> <span>Tahir</span></h1>
-    <div class="says" aria-live="off"><p class="say on">With 13+ years of experience, I build AI systems that help companies work better.</p>{extra.says_html()}</div>
+    <h1>Zain Abbas Tahir</h1>
+    {extra.SWITCH}
+    <div class="for-work"><p class="say">With 13+ years of experience, I build AI systems that help companies work better.</p>
     <p class="role">Technical Manager and Solution Architect in Kuala Lumpur, leading 20+ developers.</p>
-    <p class="acts"><a class="btn" href="{CAL}" target="_blank" rel="noopener" data-ev="book-call-hero">Book a 30-minute call</a> <a class="btn line" href="#survey" data-ev="hero-survey">What should I fix first?</a></p>
+    <p class="acts"><a class="btn" href="{CAL}" target="_blank" rel="noopener" data-ev="book-call-hero">Book a 30-minute call</a> <a class="btn line" href="#survey" data-ev="hero-survey">What should I fix first?</a></p></div>
+    <div class="for-hire"><p class="say">I lead 20+ developers, own the architecture and still understand the code.</p>
+    <p class="role">Engineering manager and solution architect with 13+ years in .NET, Azure and AI.</p>
+    <p class="acts"><a class="btn" href="{CV}" download data-ev="cv-download-hero">Download my CV</a> <a class="btn line" href="/hire/" data-ev="hero-experience">See my experience</a></p></div>
     {extra.social("hero")}
   </div>
   {extra.chapters_html()}
@@ -195,10 +200,13 @@ home = f"""
 <section class="proof"><div class="wrap"><p>Where I have experience</p>
 <ul aria-label="Where I have experience"><li>Global logistics</li><li>AI products</li><li>US payroll</li><li>University research</li><li>US healthcare</li></ul></div></section>
 
-<section class="ask-first" id="survey"><div class="wrap split">
+{extra.EMPLOYER}
+<section class="ask-first for-work" id="survey"><div class="wrap split">
   <div><h2>What should your company fix first?</h2><p class="lead">Answer three questions and get my advice at once, for your role and your problem.</p></div>
   {extra.survey_html(CAL)}
 </div></section>
+
+{extra.ACHIEVED}
 
 {extra.STORY}
 {extra.built_html()}
@@ -211,7 +219,7 @@ home = f"""
 
 {extra.board_html()}
 
-<section class="steps"><div class="wrap">
+<section class="steps for-work"><div class="wrap">
   <h2>How we would start</h2>
   <ol>
     <li><h3>A 30-minute call</h3><p>You explain the problem. I tell you honestly if I can help.</p></li>
@@ -430,6 +438,8 @@ def simple(h, p):
     return f'<section class="hero sub"><div class="wrap"><h1>{h}</h1><p class="lead">{p}</p><p class="acts"><a class="btn" href="/">Go to the home page</a></p></div></section>'
 
 
+page("/privacy/", "What this site records | Zain Abbas Tahir", "What zainabbastahir.com records about a visit, why, and for how long.",
+     '<section class="hero sub"><div class="wrap"><h1>What this site records about a visit</h1><p class="lead">I want to know what people find useful here. I do not try to find out who you are.</p></div></section>' + extra.PRIVACY, index=False)
 page("/thanks/", "Message sent | Zain Abbas Tahir", "Your message was sent.",
      simple("Thank you, your message was sent", "I usually reply within a day."), index=False)
 page("/404.html", "Page not found | Zain Abbas Tahir", "This page does not exist.",

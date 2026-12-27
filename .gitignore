@@ -5,3 +5,7 @@ SEO-PLAN.md
 __pycache__/
 current-site-backup/
 .claude/
+film/
+node_modules/
+.netlify/
+.env

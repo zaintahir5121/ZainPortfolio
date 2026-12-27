@@ -128,7 +128,7 @@ def services_html():
         panels += f'''<div class="panel{"" if i else " show"}" role="tabpanel" id="sv-p{i}" aria-labelledby="sv-t{i}">
 <div class="flow"><div class="card from"><b>{fa}</b><p>{ft}</p></div><i class="pipe"><em></em></i><div class="ai"><b>AI step</b><p>{ai}</p></div><i class="pipe"><em></em></i><div class="card to"><b>{ta}</b><p>{tt}</p></div></div>
 <div class="about-sv"><h3>{n}</h3><p>{text}</p>{f'<p class="done">{done}.</p>' if done else ""}<p class="act"><a class="btn small" href="#contact" data-prefill="I would like to automate: {n}" data-ev="service-{i + 1}">I want this</a></p></div></div>'''
-    return f'''<section class="services" id="services"><div class="wrap"><h2>Work I can automate for you</h2>
+    return f'''<section class="services for-work" id="services"><div class="wrap"><h2>Work I can automate for you</h2>
 <p class="lead">Choose one to see how it works. I build it for your own systems, and a person approves what matters.</p>
 <div class="svgrid"><div class="tabs" role="tablist" aria-label="Automation services">{tabs}</div><div class="panels">{panels}</div></div>
 <p class="tags">The messages and amounts are examples.</p></div></section>'''
@@ -189,8 +189,40 @@ SCENES = [
 ]
 
 
-def says_html():
-    return "".join(f'<p class="say">{t} <a href="/projects/" data-ev="film-project-{i + 1}">See my projects</a></p>' for i, (_, _, t) in enumerate(SCENES))
+def caps_html():
+    """The sentence above the film: what this system is for."""
+    return "".join(f'<p class="cap5">{t} <a href="/projects/" data-ev="film-project-{i + 1}">See my projects</a></p>' for i, (_, _, t) in enumerate(SCENES))
+
+
+# ---------------------------------------------------------------- two kinds of visitor: employers and clients
+EARLY = """(function(d){var f;try{var q=new URLSearchParams(location.search).get('for');f=q==='hire'||q==='work'?q:localStorage.getItem('for');if(q&&f===q)localStorage.setItem('for',f)}catch(e){}d.dataset.for=f==='hire'?'hire':'work'})(document.documentElement)"""
+
+SWITCH = """<div class="switch" role="group" aria-label="What are you looking for?"><button type="button" data-for="work" aria-pressed="true">I have a project</button><button type="button" data-for="hire" aria-pressed="false">I am hiring</button></div>"""
+
+EMPLOYER = """<section class="employer for-hire" id="employer"><div class="wrap split">
+  <img src="/assets/portrait.webp" width="400" height="400" loading="lazy" alt="Zain Abbas Tahir">
+  <div><h2>What I bring to your team</h2>
+  <dl class="skills"><div><dt>Roles</dt><dd>Engineering Manager, Technical Manager, Solution Architect, AI Architect</dd></div>
+  <div><dt>People</dt><dd>20+ developers in three squads: hiring, mentoring and performance reviews</dd></div>
+  <div><dt>Technology</dt><dd>.NET, Angular, Microsoft Azure, Azure OpenAI and RAG</dd></div>
+  <div><dt>Industries</dt><dd>Logistics, payroll and healthcare</dd></div></dl>
+  <p class="act"><a class="btn dark" href="#contact" data-prefill="I am hiring for this role: " data-ev="employer-contact">Tell me about the role</a> <a href="/hire/" data-ev="employer-experience">Full experience and skills</a></p></div>
+</div></section>"""
+
+ACHIEVED = """<section class="achieved" id="achievements"><div class="wrap split">
+  <figure><img src="/assets/award.webp" width="1240" height="738" loading="lazy" alt="Zain Abbas Tahir and colleagues on stage, receiving a team award"><figcaption>Receiving the award with my team</figcaption></figure>
+  <div><h2>Best Innovation Team</h2><p class="lead">An award my team won at our company ceremony. These are the other results I am proud of.</p>
+  <ul class="wins"><li><b>About 70% less manual review time</b><span>with an AI platform I architected. It reads policy documents and writes the first audit report.</span></li>
+  <li><b>From Technical Lead to Technical Manager</b><span>promoted after probation, now leading 20+ developers.</span></li>
+  <li><b>17,600+ people follow my work</b><span>on LinkedIn, where I write about AI and engineering teams.</span></li></ul></div>
+</div></section>"""
+
+PRIVACY = """<article class="prose"><div class="wrap narrow">
+<h2>What is recorded</h2><ul><li>The pages you open, and the buttons you press, such as "Book a call".</li><li>The website you came from, such as LinkedIn or Google.</li><li>Your country, and your city if it is known from the connection. For visitors in Europe only the country is kept.</li><li>If you use a phone or a computer.</li></ul>
+<h2>What is not recorded</h2><p>Your name, email, IP address and what you type are not part of this record. Your name and message reach me only if you send the contact form or write to me.</p>
+<h2>How it is used</h2><p>I see a list of visits, and I get a short alert on my phone, so that I can improve the site. Alerts are sent through ntfy.sh. Records are deleted after 90 days. Nothing is sold or used for ads.</p>
+<h2>Google Analytics</h2><p>The site also uses Google Analytics to count visits. It is not used for ads, and it sets no cookies for visitors in Europe.</p>
+</div></article>"""
 
 
 WHYS = [
@@ -205,7 +237,7 @@ WHYS = [
 def scenes_html():
     wins = "".join(f'<p class="problem p{i + 1}"><b>Problem:</b> {WHYS[i]}</p><div class="win w{i + 1}"><p class="name"><b>{n}</b><small>Example data</small></p>{SCREENS[i]}</div>' for i, (_, n, _) in enumerate(SCENES))
     words = "".join(f"<span>{w}</span>" for w, _, _ in SCENES)
-    return f'<div class="reel" role="group" aria-label="Five systems Zain has built, shown with example data"><p class="word" aria-hidden="true">{words}</p>{wins}</div>'
+    return f'<div class="reel" role="group" aria-label="Five systems Zain has built, shown with example data"><div class="caps">{caps_html()}</div><p class="word" aria-hidden="true">{words}</p>{wins}</div>'
 
 
 def chapters_html():

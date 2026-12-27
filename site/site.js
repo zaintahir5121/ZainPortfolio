@@ -30,6 +30,7 @@ const GOATCOUNTER_CODE = '';
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.append(g);
   }
+  let source = '';
   const track = name => {
     if (window.gtag) {
       gtag('event', name.replace(/[^a-z0-9]+/gi, '_').slice(0, 40));
@@ -37,10 +38,46 @@ const GOATCOUNTER_CODE = '';
     }
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
     (window.trackedEvents = window.trackedEvents || []).push(name);
+    note(name);
   };
 
+  /* Visit record for Zain: pages, buttons, source and place. No name, no IP address, nothing that is typed.
+     It is sent to /api/visit on this same site. Open /insights once and your own visits are not counted. */
+  let mine = false, sid = '';
+  const queue = [];
+  try {
+    mine = !!localStorage.getItem('zain-own-visit');
+    sid = sessionStorage.getItem('sid') || '';
+    if (!sid) { sid = crypto.randomUUID(); sessionStorage.setItem('sid', sid); }
+  } catch (e) { sid = ''; }
+  const send = () => {
+    if (!live || mine || !sid || !queue.length) return;
+    const body = JSON.stringify({ sid, source, page: location.pathname, phone: innerWidth <= 700, looking: document.documentElement.dataset.for, seconds: Math.round(performance.now() / 1000), events: queue.splice(0, 30) });
+    if (!navigator.sendBeacon('/api/visit', body)) fetch('/api/visit', { method: 'POST', body, keepalive: true }).catch(() => {});
+  };
+  function note(name) {
+    queue.push(name);
+    if (/^(cv-|book-call|whatsapp|message-|survey-finished|for-hire|employer-)/.test(name)) send();
+  }
+  setTimeout(() => { queue.push('page'); send(); }, 5000); /* people who leave within five seconds are not counted */
+  document.addEventListener('visibilitychange', () => { if (document.hidden && performance.now() > 5000) send(); });
+
+  /* Employers and clients: the choice changes the page, the contact form and the WhatsApp text. */
+  const root = document.documentElement;
+  const setFor = (v, byUser) => {
+    root.dataset.for = v;
+    document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.for === v));
+    if (location.pathname === '/') {
+      const r = document.querySelector(`#contact-form input[value=${v === 'hire' ? 'hiring' : 'project'}]`);
+      if (r) r.checked = true;
+      document.querySelectorAll('a[href*="wa.me/"]:not(#s-wa)').forEach(a => { a.href = a.href.replace(/(I%20need%20help%20with|I%20would%20like%20to%20talk%20about%20a%20role)/, v === 'hire' ? 'I%20would%20like%20to%20talk%20about%20a%20role' : 'I%20need%20help%20with'); });
+    }
+    if (byUser) { try { localStorage.setItem('for', v); } catch (e) { /* private mode */ } track('for-' + v); }
+  };
+  setFor(root.dataset.for || 'work');
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setFor(b.dataset.for, true)));
+
   /* Remember where the visitor first came from, so it arrives with their message. */
-  let source = '';
   try {
     source = sessionStorage.getItem('source') || '';
     if (!source) {
@@ -100,12 +137,12 @@ const GOATCOUNTER_CODE = '';
      also halfway through a change. Without WebGL, or with reduced motion, the plain picture stays and only the words change. */
   const cover = document.getElementById('cover');
   if (cover) {
-    const says = [...cover.querySelectorAll('.say')], chapters = [...cover.querySelectorAll('.chapters [data-ch]')], stop = cover.querySelector('.stop');
+    const says = [null, ...cover.querySelectorAll('.cap5')], chapters = [...cover.querySelectorAll('.chapters [data-ch]')], stop = cover.querySelector('.stop');
     const FIRST = 3600, EACH = 6800, last5 = chapters.length;
     let now5 = 0, spent = 0, rounds = 0, playing = false, morph = () => {};
     const go = k => {
       now5 = k; spent = 0; cover.dataset.step = k; ok.textContent = okText; ok.classList.remove('sent');
-      says.forEach((p, i) => p.classList.toggle('on', i === k));
+      says.forEach((p, i) => p && p.classList.toggle('on', i === k));
       chapters.forEach((b, i) => { b.setAttribute('aria-pressed', i + 1 === k); b.style.setProperty('--p', i + 1 === k ? (playing ? 0 : 1) : 0); });
       morph(k);
     };

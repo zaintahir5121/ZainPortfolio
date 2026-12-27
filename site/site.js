@@ -607,13 +607,6 @@ const GOATCOUNTER_CODE = '';
     draw();
   }
 
-  /* The host may add its own badge in the bottom right corner. While it is there, the phone bar makes room for it. */
-  new MutationObserver((_, watch) => {
-    if (!document.getElementById('nl-badge-frame')) return;
-    document.documentElement.classList.add('has-badge');
-    watch.disconnect();
-  }).observe(document.body, { childList: true });
-  if (document.getElementById('nl-badge-frame')) document.documentElement.classList.add('has-badge');
   /* The WhatsApp button waits until the first screen, which has its own link, has passed. */
   const wafloat = document.querySelector('.wafloat'), firstScreen = document.getElementById('cover');
   if (firstScreen) new IntersectionObserver(([e]) => wafloat.classList.toggle('off', e.isIntersecting)).observe(firstScreen);
@@ -654,7 +647,7 @@ const GOATCOUNTER_CODE = '';
       status.className = 'status';
       status.textContent = 'Sending...';
       try {
-        const r = await fetch('/', {
+        const r = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(new FormData(form)).toString()

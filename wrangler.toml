@@ -1,0 +1,8 @@
+name = "zainabbastahir"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zain-site"
+database_id = "f4b85b28-95f8-4c83-8bc3-8f252987551c"

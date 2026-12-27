@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alerts, alertText, clean, isBot, merge, place } from './lib/visit.mjs';
-import { page } from './lib/insights.mjs';
+import { alerts, alertText, clean, isBot, merge, place } from './visit.mjs';
+import { page } from './insights.mjs';
+import { readMessage } from './contact.mjs';
 const raw = { sid: '11111111-2222-4333-8444-555555555555', page: '/hire/', source: 'linkedin', events: ['page', 'cv-download'], seconds: 30 };
 const KL = { country: { code: 'MY', name: 'Malaysia' }, city: 'Kuala Lumpur' };
 
@@ -21,4 +22,10 @@ test('hostile text cannot become HTML', () => {
   const v = clean({ ...raw, source: '<script>alert(1)</script>', events: ['<img src=x>'] });
   assert.ok(!page([merge(null, v, { country: '<b>x', city: '' }, new Date().toISOString())], new Date()).includes('<b>x'));
   assert.ok(!v.source.includes('<'));
+});
+test('contact form', () => {
+  const f = o => readMessage(k => ({ name: 'Ana', email: 'ana@example.com', message: 'Hello', reason: 'hiring', ...o })[k]);
+  assert.equal(f({}).reason, 'a role'); assert.equal(f({ email: 'x' }), null); assert.equal(f({ message: ' ' }), null); assert.equal(f({ email: 'a"><b@x.com' }), null);
+  const html = page([], new Date(), [{ at: new Date().toISOString(), ...f({ name: '<img src=x>', message: '<script>1</script>' }) }]);
+  assert.ok(!html.includes('<img') && !html.includes('<script>1'));
 });

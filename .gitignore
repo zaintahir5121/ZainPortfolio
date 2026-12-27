@@ -7,5 +7,7 @@ current-site-backup/
 .claude/
 film/
 node_modules/
-.netlify/
 .env
+.wrangler/
+.dev.vars
+.netlify/

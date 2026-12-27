@@ -149,8 +149,7 @@ def contact(topic="project", heading="Tell me what is going wrong",
       <li><a href="https://talks.co/zainabbastahir" target="_blank" rel="noopener" data-ev="talksco-contact">talks.co</a><span>For podcasts and events</span></li>{mail}
     </ul>
   </div>
-  <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company-site" action="/thanks/" id="contact-form">
-    <input type="hidden" name="form-name" value="contact">
+  <form method="POST" action="/api/contact" id="contact-form">
     <input type="hidden" name="source" id="f-source">
     <input type="hidden" name="page" id="f-page">
     <p class="hp"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>

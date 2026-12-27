@@ -637,9 +637,6 @@ footer .social{display:grid;margin:0;gap:0}
 @media(min-width:901px){.cover .social{gap:4px 18px;max-width:min(50vw - 60px,620px)}.cover .social a{gap:7px;font-size:16px}}
 /* large screens: the video stops growing before it reaches the text */
 @media(min-width:901px){.cover .dots,.reel{max-height:705px}.cover .say{max-width:min(50vw - 90px,600px)}}
-/* Netlify places its own badge in the bottom right corner, so WhatsApp sits on the left */
-.wafloat{right:auto;left:20px}
-@media(max-width:700px){.has-badge .mobilebar{padding-bottom:64px}}
 
 /* ---------- first screen, second version: a calm name on one line, the film's sentence above the film ---------- */
 .cover{align-content:stretch;grid-template-rows:minmax(0,1fr) auto}

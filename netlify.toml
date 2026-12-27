@@ -1,8 +1,0 @@
-# The finished site is in ./site. Run "python build.py" before publishing if the text changed.
-[build]
-  publish = "site"
-  command = ""
-
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"

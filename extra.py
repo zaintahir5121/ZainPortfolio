@@ -219,7 +219,7 @@ ACHIEVED = """<section class="achieved" id="achievements"><div class="wrap split
 
 PRIVACY = """<article class="prose"><div class="wrap narrow">
 <h2>What is recorded</h2><ul><li>The pages you open, and the buttons you press, such as "Book a call".</li><li>The website you came from, such as LinkedIn or Google.</li><li>Your country, and your city if it is known from the connection. For visitors in Europe only the country is kept.</li><li>If you use a phone or a computer.</li></ul>
-<h2>What is not recorded</h2><p>Your name, email, IP address and what you type are not part of this record. Your name and message reach me only if you send the contact form or write to me.</p>
+<h2>What is not recorded</h2><p>Your name, email, IP address and what you type are not part of this record. Your name and message reach me only if you send the contact form or write to me. I keep form messages so that I can answer them, and I delete them if you ask.</p>
 <h2>How it is used</h2><p>I see a list of visits, and I get a short alert on my phone, so that I can improve the site. Alerts are sent through ntfy.sh. Records are deleted after 90 days. Nothing is sold or used for ads.</p>
 <h2>Google Analytics</h2><p>The site also uses Google Analytics to count visits. It is not used for ads, and it sets no cookies for visitors in Europe.</p>
 </div></article>"""
